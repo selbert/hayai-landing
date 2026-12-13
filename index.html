@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayai — Swiss ↔ EU business document conversion</title>
+<meta name="description" content="Hayai converts invoices, credit notes and orders between Swiss and European formats — Yellowbill, Swiss QR-bill, SIX eBill, UBL, ZUGFeRD/CII, EDIFACT and SAP IDoc. Strict, fail-closed validation. No silent data loss.">
+<style>
+:root{--bg:#0b1220;--panel:#111a2e;--ink:#e8eef8;--muted:#9db0cc;--accent:#ffb454;--line:#223354}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding:28px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:28px;font-weight:800;letter-spacing:-.5px}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:24px}nav a:hover{color:var(--ink)}
+.hero{padding:72px 0 56px}
+.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:16px 0;letter-spacing:-1px}
+.lead{font-size:20px;color:var(--muted);max-width:720px}
+.cta{display:inline-block;margin-top:32px;background:var(--accent);color:#1a1206;font-weight:700;padding:14px 28px;border-radius:10px;text-decoration:none}
+.cta:hover{filter:brightness(1.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;padding:32px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card h3{margin-top:0}.card p{color:var(--muted)}
+section{padding:40px 0}h2{font-size:32px;letter-spacing:-.5px}
+.formats{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
+.formats li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+code{background:#0e1730;padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">hayai<span>.</span></div>
+  <nav><a href="#formats">Formats</a><a href="#who">Who it's for</a><a href="https://app.hayai.ch">Open the app</a></nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Swiss ↔ EU document conversion</div>
+  <h1>Invoices that cross the border, without losing a field.</h1>
+  <p class="lead">Hayai converts invoices, credit notes and orders between Swiss and European
+  formats through one canonical EN&nbsp;16931 model. Validation is strict and fail-closed:
+  when a document cannot be converted faithfully, Hayai says so — with a precise diagnostic —
+  instead of silently dropping data or inventing identifiers.</p>
+  <a class="cta" href="https://app.hayai.ch">Open app.hayai.ch</a>
+</div>
+
+<section id="formats">
+  <h2>Formats, both directions</h2>
+  <ul class="formats">
+    <li>Yellowbill 2</li><li>Yellowbill 3</li><li>Swiss QR-bill</li>
+    <li>SIX eBill v6</li><li>SIX eBill v7</li>
+    <li>UBL 2.1 Invoice &amp; Order</li><li>ZUGFeRD / Factur-X (CII)</li>
+    <li>UN/EDIFACT INVOIC</li><li>SAP IDoc INVOIC</li><li>Canonical JSON</li>
+  </ul>
+  <p style="color:var(--muted)">Format versions are explicit in the API. Unknown versions are
+  rejected, never guessed. Every conversion reports what was preserved, what was lost, and why.</p>
+</section>
+
+<div class="grid">
+  <div class="card"><h3>Fail-closed, by design</h3>
+    <p>Arithmetic errors, invalid IBANs or payment references, negative payables and missing
+    document numbers block conversion with a clear error. Best-effort conversion exists only as
+    an explicit opt-in.</p></div>
+  <div class="card"><h3>No invented identifiers</h3>
+    <p>IBANs, QR references, VAT IDs and biller IDs are never fabricated. If a target format
+    needs a value the source does not carry, you get a diagnostic — not a plausible-looking fake.</p></div>
+  <div class="card"><h3>Verified round-trips</h3>
+    <p>Converted output is re-parsed and checked against the source. Loss is reported per field
+    with stable diagnostic codes your systems can act on.</p></div>
+</div>
+
+<section id="who">
+  <h2>Built for platforms and large senders</h2>
+  <div class="grid">
+    <div class="card"><h3>Billing platforms</h3>
+      <p>You route documents from sender to recipient; Hayai is the conversion component in the
+      middle — a versioned REST API with recipient profiles, per-tenant machine authentication
+      and predictable error semantics.</p></div>
+    <div class="card"><h3>Companies billing directly</h3>
+      <p>Your customers each want a different format: Yellowbill here, UBL there, a QR-bill for
+      the paper copy. Produce one canonical document, deliver every format they ask for.</p></div>
+  </div>
+  <p style="color:var(--muted)">Try it in the browser, or integrate the API:
+  <code>POST /api/v1/documents/convert</code> on <a href="https://app.hayai.ch" style="color:var(--accent)">app.hayai.ch</a>.</p>
+</section>
+
+<footer>
+  Hayai — Swiss ↔ EU business document conversion. Documents are converted in memory and not stored.
+  Validation results state the ruleset and version applied; Hayai does not claim certification by any scheme operator.
+</footer>
+</div>
+</body>
+</html>
