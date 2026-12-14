@@ -32,7 +32,7 @@ code{background:#0e1730;padding:2px 6px;border-radius:6px}
 <div class="wrap">
 <header>
   <div class="logo">hayai<span>.</span></div>
-  <nav><a href="#formats">Formats</a><a href="#who">Who it's for</a><a href="https://app.hayai.ch">Open the app</a></nav>
+  <nav><a href="#formats">Formats</a><a href="#compatibility">EN&nbsp;16931</a><a href="#who">Who it's for</a><a href="#pricing">Pricing</a><a href="https://app.hayai.ch">Open the app</a></nav>
 </header>
 
 <div class="hero">
@@ -55,6 +55,30 @@ code{background:#0e1730;padding:2px 6px;border-radius:6px}
   </ul>
   <p style="color:var(--muted)">Format versions are explicit in the API. Unknown versions are
   rejected, never guessed. Every conversion reports what was preserved, what was lost, and why.</p>
+</section>
+
+<section id="compatibility">
+  <h2>EN&nbsp;16931 compatibility, stated precisely</h2>
+  <p style="color:var(--muted);max-width:760px">Hayai's canonical model is built around
+  EN&nbsp;16931, the European e-invoicing semantic standard. We distinguish carefully between
+  what is validated today, what our coverage programme targets, and what we do not claim.</p>
+  <div class="grid">
+    <div class="card"><h3>Validated today</h3>
+      <p>EN&nbsp;16931 documents are checked with the official CEN Schematron rules,
+      version 1.3.17. In strict mode, a fatal Schematron finding blocks conversion with a
+      precise diagnostic instead of producing a document that would fail downstream.
+      Validation results state the ruleset and version applied.</p></div>
+    <div class="card"><h3>Full-coverage programme</h3>
+      <p>Our programme targets full EN&nbsp;16931 coverage — including rare optional fields
+      and attachment content that target businesses may use — so information is passed
+      through rather than dropped. The target standard for this programme is
+      EN&nbsp;16931-1:2026. Coverage is claimed field by field as it is verified, not
+      ahead of the evidence.</p></div>
+    <div class="card"><h3>No certification claim</h3>
+      <p>Hayai does not claim certification by CEN or by any scheme operator, and
+      Schematron validation is not certification. What you get is the exact ruleset,
+      version and diagnostics behind every result — verifiable, not a badge.</p></div>
+  </div>
 </section>
 
 <div class="grid">
@@ -83,6 +107,28 @@ code{background:#0e1730;padding:2px 6px;border-radius:6px}
   </div>
   <p style="color:var(--muted)">Try it in the browser, or integrate the API:
   <code>POST /api/v1/documents/convert</code> on <a href="https://app.hayai.ch" style="color:var(--accent)">app.hayai.ch</a>.</p>
+</section>
+
+<section id="pricing">
+  <h2>Pricing</h2>
+  <p style="color:var(--muted);max-width:760px">Pricing is scoped to your format pairs,
+  volumes and integration — contact us for a quote. Start in the browser at
+  <a href="https://app.hayai.ch" style="color:var(--accent)">app.hayai.ch</a>, or talk to us
+  about one of these paths:</p>
+  <div class="grid">
+    <div class="card"><h3>Pilot</h3>
+      <p>Evaluate Hayai on your real documents: a defined set of format pairs and volumes,
+      agreed success criteria, and diagnostics you can check field by field before you commit.</p>
+      <p><a href="https://app.hayai.ch" style="color:var(--accent)">Contact us about a pilot</a></p></div>
+    <div class="card"><h3>Platform</h3>
+      <p>Production integration for billing platforms and large senders: the versioned REST API,
+      recipient profiles and per-tenant machine authentication, priced by volume.</p>
+      <p><a href="https://app.hayai.ch" style="color:var(--accent)">Contact us about platform pricing</a></p></div>
+    <div class="card"><h3>Enterprise</h3>
+      <p>Tailored terms for larger or regulated deployments: deployment model, security review
+      and support arrangements scoped to your requirements.</p>
+      <p><a href="https://app.hayai.ch" style="color:var(--accent)">Contact us about enterprise terms</a></p></div>
+  </div>
 </section>
 
 <footer>
