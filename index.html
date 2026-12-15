@@ -21,6 +21,7 @@ h1{font-size:clamp(32px,6vw,60px);line-height:1.08;margin:16px 0;letter-spacing:
 .lead{font-size:20px;color:var(--muted);max-width:720px}
 .cta{display:inline-block;margin-top:32px;background:var(--accent);color:#1a1206;font-weight:700;padding:14px 28px;border-radius:10px;text-decoration:none;text-align:center}
 .cta:hover{filter:brightness(1.08)}
+.cta.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-left:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px;padding:32px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;min-width:0}
 .card h3{margin-top:0}.card p{color:var(--muted)}
@@ -37,6 +38,7 @@ p{overflow-wrap:break-word}
   .hero{padding:40px 0 32px}
   .lead{font-size:18px}
   .cta{display:block;width:100%;padding:14px 16px}
+  .cta.secondary{margin-left:0;margin-top:12px}
   section{padding:28px 0}
   .grid{gap:14px;padding:24px 0}
   .card{padding:20px}
@@ -48,7 +50,7 @@ p{overflow-wrap:break-word}
 <div class="wrap">
 <header>
   <div class="logo">hayai<span>.</span></div>
-  <nav><a href="#formats">Formats</a><a href="#compatibility">EN&nbsp;16931</a><a href="#who">Who it's for</a><a href="#pricing">Pricing</a><a href="https://app.hayai.ch">Open the app</a></nav>
+  <nav><a href="#formats">Formats</a><a href="#compatibility">EN&nbsp;16931</a><a href="#who">Who it's for</a><a href="#pricing">Pricing</a><a href="https://portal.hayai.ch">Customer portal</a><a href="https://app.hayai.ch">App login</a></nav>
 </header>
 
 <div class="hero">
@@ -58,7 +60,7 @@ p{overflow-wrap:break-word}
   formats through one canonical EN&nbsp;16931 model. Validation is strict and fail-closed:
   when a document cannot be converted faithfully, Hayai says so — with a precise diagnostic —
   instead of silently dropping data or inventing identifiers.</p>
-  <a class="cta" href="https://app.hayai.ch">Open app.hayai.ch</a>
+  <a class="cta" href="https://portal.hayai.ch">Open the customer portal</a><a class="cta secondary" href="https://app.hayai.ch">Existing customer? App login</a>
 </div>
 
 <section id="formats">
@@ -123,29 +125,30 @@ p{overflow-wrap:break-word}
       <p>Your customers each want a different format: Yellowbill here, UBL there, a QR-bill for
       the paper copy. Produce one canonical document, deliver every format they ask for.</p></div>
   </div>
-  <p style="color:var(--muted)">Try it in the browser, or integrate the API:
-  <code>POST /api/v1/documents/convert</code> on <a href="https://app.hayai.ch" style="color:var(--accent)">app.hayai.ch</a>.</p>
+  <p style="color:var(--muted)">Start in the <a href="https://portal.hayai.ch" style="color:var(--accent)">customer portal</a>,
+  or integrate the API: <code>POST /api/v1/documents/convert</code> on
+  <a href="https://app.hayai.ch" style="color:var(--accent)">app.hayai.ch</a>.</p>
 </section>
 
 <section id="pricing">
   <h2>Pricing</h2>
   <p style="color:var(--muted);max-width:760px">Pricing is scoped to your format pairs,
-  volumes and integration — contact us for a quote. Start in the browser at
-  <a href="https://app.hayai.ch" style="color:var(--accent)">app.hayai.ch</a>, or talk to us
+  volumes and integration — contact us for a quote. Start in the
+  <a href="https://portal.hayai.ch" style="color:var(--accent)">customer portal</a>, or talk to us
   about one of these paths:</p>
   <div class="grid">
     <div class="card"><h3>Pilot</h3>
       <p>Evaluate Hayai on your real documents: a defined set of format pairs and volumes,
       agreed success criteria, and diagnostics you can check field by field before you commit.</p>
-      <p><a href="https://app.hayai.ch" style="color:var(--accent)">Contact us about a pilot</a></p></div>
+      <p><a href="https://portal.hayai.ch" style="color:var(--accent)">Contact us about a pilot</a></p></div>
     <div class="card"><h3>Platform</h3>
       <p>Production integration for billing platforms and large senders: the versioned REST API,
       recipient profiles and per-tenant machine authentication, priced by volume.</p>
-      <p><a href="https://app.hayai.ch" style="color:var(--accent)">Contact us about platform pricing</a></p></div>
+      <p><a href="https://portal.hayai.ch" style="color:var(--accent)">Contact us about platform pricing</a></p></div>
     <div class="card"><h3>Enterprise</h3>
       <p>Tailored terms for larger or regulated deployments: deployment model, security review
       and support arrangements scoped to your requirements.</p>
-      <p><a href="https://app.hayai.ch" style="color:var(--accent)">Contact us about enterprise terms</a></p></div>
+      <p><a href="https://portal.hayai.ch" style="color:var(--accent)">Contact us about enterprise terms</a></p></div>
   </div>
 </section>
 
